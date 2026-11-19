@@ -1,6 +1,3 @@
-// Camada de dados do Portal — agora um módulo (export/import).
-// Na aula anterior isto era um script comum; mudou só o "export".
-
 export const REDACOES = [
   { id: 1, tema: "Meio ambiente", status: "corrigida",  nota: 920 },
   { id: 2, tema: "Tecnologia",    status: "em_correcao" },
