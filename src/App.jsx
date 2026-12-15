@@ -1,14 +1,28 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Header from "./components/Header.jsx";
 import RedacaoCard from "./components/RedacaoCard.jsx";
-import { REDACOES } from "./dados.js";
 import "./estilo.css";
+const API = "http://localhost:3001";
 
 export default function App() {
+  const [redacoes, setRedacoes] = useState([]);
+  const [carregando, setCarregando] = useState(true);
+  const [erro, setErro] = useState(null);
   const [busca, setBusca] = useState("");
   const [filtro, setFiltro] = useState("todas");
-  
-  const visiveis = REDACOES
+
+  useEffect(() => {
+    fetch(API + "/redacoes")
+      .then((r) => {
+        if (!r.ok) throw new Error("Falha na API");
+        return r.json();
+      })
+      .then((dados) => setRedacoes(dados))
+      .catch(() => setErro("Não foi possível carregar. A API está rodando?"))
+      .finally(() => setCarregando(false));
+  }, []);
+
+  const visiveis = redacoes
     .filter((r) => filtro === "todas" || r.status === filtro)
     .filter((r) => r.tema.toLowerCase().includes(busca.toLowerCase()));
 
@@ -16,7 +30,7 @@ export default function App() {
     <div className="pagina">
       <Header />
 
-<input
+      <input
         className="busca"
         value={busca}
         onChange={(e) => setBusca(e.target.value)}
@@ -44,12 +58,13 @@ export default function App() {
         </button>
       </div>
 
-      <p className="contagem">{visiveis.length} redação(ões)</p>
+      {carregando && <p className="carregando">Carregando…</p>}
+      {erro && <p className="erro">{erro}</p>}
 
-      {visiveis.length === 0 ? (
-        <p className="vazio">Nenhuma redação encontrada.</p>
-      ) : (
-        visiveis.map((r) => <RedacaoCard key = {r.id} redacao={r} />)
+      {!carregando && !erro && (
+        visiveis.length === 0
+          ? <p className="vazio">Nenhuma redação encontrada.</p>
+          : visiveis.map((r) => <RedacaoCard key={r.id} redacao={r} />)
       )}
 
     </div>
