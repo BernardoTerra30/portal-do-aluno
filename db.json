@@ -1,4 +1,12 @@
 {
+  "usuarios": [
+    {
+      "id": 1,
+      "nome": "Aluno Teste",
+      "email": "aluno@portal.com",
+      "senha": "1234"
+    }
+  ],
   "redacoes": [
     {
       "id": 1,
