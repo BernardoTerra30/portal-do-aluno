@@ -10,6 +10,7 @@ export default function App() {
   const [erro, setErro] = useState(null);
   const [busca, setBusca] = useState("");
   const [filtro, setFiltro] = useState("todas");
+  const [novoTema, setNovoTema] = useState("");
 
   useEffect(() => {
     fetch(API + "/redacoes")
@@ -22,6 +23,26 @@ export default function App() {
       .finally(() => setCarregando(false));
   }, []);
 
+  async function adicionar(e) {
+    e.preventDefault();
+
+    if (!novoTema.trim()) return;
+
+    const resp = await fetch(API + "/redacoes", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        tema: novoTema,
+        status: "em_correcao"
+      }),
+    });
+
+    const salva = await resp.json();
+
+    setRedacoes([...redacoes, salva]);
+    setNovoTema("");
+  }
+
   const visiveis = redacoes
     .filter((r) => filtro === "todas" || r.status === filtro)
     .filter((r) => r.tema.toLowerCase().includes(busca.toLowerCase()));
@@ -29,6 +50,16 @@ export default function App() {
   return (
     <div className="pagina">
       <Header />
+
+      <form className="form-nova" onSubmit={adicionar}>
+        <input
+          className="busca"
+          value={novoTema}
+          onChange={(e) => setNovoTema(e.target.value)}
+          placeholder="Novo tema de redação…"
+        />
+        <button className="btn" type="submit">Adicionar</button>
+      </form>
 
       <input
         className="busca"
