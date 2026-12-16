@@ -6,8 +6,7 @@ import Resumo from "../components/Resumo.jsx";
 import GraficoNotas from "../components/GraficoNotas.jsx";
 import { lerSessao, sair } from "../auth.js";
 import "../estilo.css";
-
-const API = "http://localhost:3001";
+import { API } from "../api.js";
 
 export default function Portal() {
     const navegar = useNavigate();
