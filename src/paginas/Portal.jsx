@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import Header from "../components/Header.jsx";
 import RedacaoCard from "../components/RedacaoCard.jsx";
 import Resumo from "../components/Resumo.jsx";
+import GraficoNotas from "../components/GraficoNotas.jsx";
 import { lerSessao, sair } from "../auth.js";
 import "../estilo.css";
 
@@ -73,6 +74,7 @@ export default function Portal() {
             <Header />
 
             {!carregando && !erro && <Resumo redacoes={redacoes} />}
+            {!carregando && !erro && <GraficoNotas redacoes={redacoes} />}
 
             <form className="form-nova" onSubmit={adicionar}>
                 <input
