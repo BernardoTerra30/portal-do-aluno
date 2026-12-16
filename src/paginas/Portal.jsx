@@ -1,11 +1,15 @@
 import { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import Header from "../components/Header.jsx";
 import RedacaoCard from "../components/RedacaoCard.jsx";
+import { lerSessao, sair } from "../auth.js";
 import "../estilo.css";
 
 const API = "http://localhost:3001";
 
 export default function Portal() {
+  const navegar = useNavigate();
+  const sessao = lerSessao();
   const [redacoes, setRedacoes] = useState([]);
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState(null);
@@ -44,12 +48,27 @@ export default function Portal() {
     setNovoTema("");
   }
 
+  function logout() {
+    sair();
+    navegar("/login");
+  }
+
   const visiveis = redacoes
     .filter((r) => filtro === "todas" || r.status === filtro)
     .filter((r) => r.tema.toLowerCase().includes(busca.toLowerCase()));
 
   return (
     <div className="pagina">
+      <div className="barra-topo">
+        <span className="ola">
+          Olá, {sessao ? sessao.nome : ""}
+        </span>
+
+        <button className="btn-sair" onClick={logout}>
+          Sair
+        </button>
+      </div>
+
       <Header />
 
       <form className="form-nova" onSubmit={adicionar}>
