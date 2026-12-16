@@ -2,122 +2,125 @@ import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import Header from "../components/Header.jsx";
 import RedacaoCard from "../components/RedacaoCard.jsx";
+import Resumo from "../components/Resumo.jsx";
 import { lerSessao, sair } from "../auth.js";
 import "../estilo.css";
 
 const API = "http://localhost:3001";
 
 export default function Portal() {
-  const navegar = useNavigate();
-  const sessao = lerSessao();
-  const [redacoes, setRedacoes] = useState([]);
-  const [carregando, setCarregando] = useState(true);
-  const [erro, setErro] = useState(null);
-  const [busca, setBusca] = useState("");
-  const [filtro, setFiltro] = useState("todas");
-  const [novoTema, setNovoTema] = useState("");
+    const navegar = useNavigate();
+    const sessao = lerSessao();
+    const [redacoes, setRedacoes] = useState([]);
+    const [carregando, setCarregando] = useState(true);
+    const [erro, setErro] = useState(null);
+    const [busca, setBusca] = useState("");
+    const [filtro, setFiltro] = useState("todas");
+    const [novoTema, setNovoTema] = useState("");
 
-  useEffect(() => {
-    fetch(API + "/redacoes")
-      .then((r) => {
-        if (!r.ok) throw new Error("Falha na API");
-        return r.json();
-      })
-      .then((dados) => setRedacoes(dados))
-      .catch(() => setErro("Não foi possível carregar. A API está rodando?"))
-      .finally(() => setCarregando(false));
-  }, []);
+    useEffect(() => {
+        fetch(API + "/redacoes")
+            .then((r) => {
+                if (!r.ok) throw new Error("Falha na API");
+                return r.json();
+            })
+            .then((dados) => setRedacoes(dados))
+            .catch(() => setErro("Não foi possível carregar. A API está rodando?"))
+            .finally(() => setCarregando(false));
+    }, []);
 
-  async function adicionar(e) {
-    e.preventDefault();
+    async function adicionar(e) {
+        e.preventDefault();
 
-    if (!novoTema.trim()) return;
+        if (!novoTema.trim()) return;
 
-    const resp = await fetch(API + "/redacoes", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        tema: novoTema,
-        status: "em_correcao"
-      }),
-    });
+        const resp = await fetch(API + "/redacoes", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                tema: novoTema,
+                status: "em_correcao"
+            }),
+        });
 
-    const salva = await resp.json();
+        const salva = await resp.json();
 
-    setRedacoes([...redacoes, salva]);
-    setNovoTema("");
-  }
+        setRedacoes([...redacoes, salva]);
+        setNovoTema("");
+    }
 
-  function logout() {
-    sair();
-    navegar("/login");
-  }
+    function logout() {
+        sair();
+        navegar("/login");
+    }
 
-  const visiveis = redacoes
-    .filter((r) => filtro === "todas" || r.status === filtro)
-    .filter((r) => r.tema.toLowerCase().includes(busca.toLowerCase()));
+    const visiveis = redacoes
+        .filter((r) => filtro === "todas" || r.status === filtro)
+        .filter((r) => r.tema.toLowerCase().includes(busca.toLowerCase()));
 
-  return (
-    <div className="pagina">
-      <div className="barra-topo">
-        <span className="ola">
-          Olá, {sessao ? sessao.nome : ""}
-        </span>
+    return (
+        <div className="pagina">
+            <div className="barra-topo">
+                <span className="ola">
+                    Olá, {sessao ? sessao.nome : ""}
+                </span>
 
-        <button className="btn-sair" onClick={logout}>
-          Sair
-        </button>
-      </div>
+                <button className="btn-sair" onClick={logout}>
+                    Sair
+                </button>
+            </div>
 
-      <Header />
+            <Header />
 
-      <form className="form-nova" onSubmit={adicionar}>
-        <input
-          className="busca"
-          value={novoTema}
-          onChange={(e) => setNovoTema(e.target.value)}
-          placeholder="Novo tema de redação…"
-        />
-        <button className="btn" type="submit">Adicionar</button>
-      </form>
+            {!carregando && !erro && <Resumo redacoes={redacoes} />}
 
-      <input
-        className="busca"
-        value={busca}
-        onChange={(e) => setBusca(e.target.value)}
-        placeholder="Buscar por tema…"
-      />
+            <form className="form-nova" onSubmit={adicionar}>
+                <input
+                    className="busca"
+                    value={novoTema}
+                    onChange={(e) => setNovoTema(e.target.value)}
+                    placeholder="Novo tema de redação…"
+                />
+                <button className="btn" type="submit">Adicionar</button>
+            </form>
 
-      <div className="filtros">
-        <button
-          className={filtro === "todas" ? "chip ativo" : "chip"}
-          onClick={() => setFiltro("todas")}
-        >
-          Todas
-        </button>
-        <button
-          className={filtro === "corrigida" ? "chip ativo" : "chip"}
-          onClick={() => setFiltro("corrigida")}
-        >
-          Corrigidas
-        </button>
-        <button
-          className={filtro === "em_correcao" ? "chip ativo" : "chip"}
-          onClick={() => setFiltro("em_correcao")}
-        >
-          Em correção
-        </button>
-      </div>
+            <input
+                className="busca"
+                value={busca}
+                onChange={(e) => setBusca(e.target.value)}
+                placeholder="Buscar por tema…"
+            />
 
-      {carregando && <p className="carregando">Carregando…</p>}
-      {erro && <p className="erro">{erro}</p>}
+            <div className="filtros">
+                <button
+                    className={filtro === "todas" ? "chip ativo" : "chip"}
+                    onClick={() => setFiltro("todas")}
+                >
+                    Todas
+                </button>
+                <button
+                    className={filtro === "corrigida" ? "chip ativo" : "chip"}
+                    onClick={() => setFiltro("corrigida")}
+                >
+                    Corrigidas
+                </button>
+                <button
+                    className={filtro === "em_correcao" ? "chip ativo" : "chip"}
+                    onClick={() => setFiltro("em_correcao")}
+                >
+                    Em correção
+                </button>
+            </div>
 
-      {!carregando && !erro && (
-        visiveis.length === 0
-          ? <p className="vazio">Nenhuma redação encontrada.</p>
-          : visiveis.map((r) => <RedacaoCard key={r.id} redacao={r} />)
-      )}
+            {carregando && <p className="carregando">Carregando…</p>}
+            {erro && <p className="erro">{erro}</p>}
 
-    </div>
-  );
+            {!carregando && !erro && (
+                visiveis.length === 0
+                    ? <p className="vazio">Nenhuma redação encontrada.</p>
+                    : visiveis.map((r) => <RedacaoCard key={r.id} redacao={r} />)
+            )}
+
+        </div>
+    );
 }
