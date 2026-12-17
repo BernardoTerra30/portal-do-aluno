@@ -911,3 +911,44 @@ button:disabled {
   text-align: center;
   font-size: 0.875rem;
 }
+
+/* Mostrar e ocultar senha */
+.campo-senha {
+  position: relative;
+}
+
+.login .campo-senha .busca {
+  --icone: var(--senha);
+  padding-right: 52px;
+}
+
+.btn-senha {
+  position: absolute;
+  right: 4px;
+  top: 0;
+  bottom: 0;
+  margin: auto;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  border: none;
+  color: var(--suave);
+  cursor: pointer;
+  border-radius: 10px;
+}
+
+.btn-senha:hover {
+  color: var(--azul);
+}
+
+.btn-senha:focus-visible {
+  outline: 2px solid var(--azul);
+  outline-offset: -3px;
+}
+
+.campo-senha input::-ms-reveal {
+  display: none;
+}
