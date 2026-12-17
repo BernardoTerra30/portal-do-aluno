@@ -6,26 +6,27 @@ import Resumo from "../components/Resumo.jsx";
 import GraficoNotas from "../components/GraficoNotas.jsx";
 import { lerSessao, sair } from "../auth.js";
 import "../estilo.css";
-import { API } from "../api.js";
+import { API, buscarRedacoes } from "../api.js";
 
 export default function Portal() {
     const navegar = useNavigate();
     const sessao = lerSessao();
+
     const [redacoes, setRedacoes] = useState([]);
     const [carregando, setCarregando] = useState(true);
     const [erro, setErro] = useState(null);
     const [busca, setBusca] = useState("");
     const [filtro, setFiltro] = useState("todas");
     const [novoTema, setNovoTema] = useState("");
+    const [reserva, setReserva] = useState(false);
 
     useEffect(() => {
-        fetch(API + "/redacoes")
-            .then((r) => {
-                if (!r.ok) throw new Error("Falha na API");
-                return r.json();
+        buscarRedacoes()
+            .then((dados) => {
+                setRedacoes(dados.itens);
+                setReserva(dados.reserva);
             })
-            .then((dados) => setRedacoes(dados))
-            .catch(() => setErro("Não foi possível carregar. A API está rodando?"))
+            .catch(() => setErro("Não foi possível carregar as redações."))
             .finally(() => setCarregando(false));
     }, []);
 
@@ -33,6 +34,17 @@ export default function Portal() {
         e.preventDefault();
 
         if (!novoTema.trim()) return;
+        if (reserva) {
+            const nova = {
+                id: Date.now(),
+                tema: novoTema.trim(),
+                status: "em_correcao"
+            };
+
+            setRedacoes([...redacoes, nova]);
+            setNovoTema("");
+            return;
+        }
 
         const resp = await fetch(API + "/redacoes", {
             method: "POST",
@@ -71,6 +83,13 @@ export default function Portal() {
             </div>
 
             <Header />
+
+            {reserva && (
+                <p className="aviso" role="status">
+                    API indisponível. Exibindo dados de demonstração.
+                    Novas redações serão temporárias.
+                </p>
+            )}
 
             {!carregando && !erro && <Resumo redacoes={redacoes} />}
             {!carregando && !erro && <GraficoNotas redacoes={redacoes} />}
