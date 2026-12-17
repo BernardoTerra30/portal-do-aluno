@@ -235,7 +235,7 @@ h1 {
   text-transform: uppercase;
 }
 
-/* Gráfico. A altura vem de GraficoNotas.jsx, de 0 até 120px. */
+/* Gráfico. */
 .grafico {
   padding: 19px 24px;
 }
@@ -865,7 +865,7 @@ h1 {
   }
 }
 
-/* Ilustração e ícones incluídos no próprio CSS. */
+/* Ilustração e ícones incluídos. */
 :root {
   --caderno: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 340 164'%3E %3Cg fill='none' stroke='%23b6deff' stroke-width='1.4' opacity='.9'%3E %3Cpath d='M0 123C55 150 93 98 56 96S25 149 144 102 278 13 340 54' stroke-dasharray='5 6'/%3E %3Cpath d='M269 107c38-20 56-11 35 8S207 160 112 151' opacity='.7'/%3E %3C/g%3E %3Cpath d='M100 135A84 84 0 1 1 264 56' fill='%23e2efff' fill-opacity='.09'/%3E %3Cg transform='translate(110 15) rotate(-11 54 65)'%3E %3Crect x='3' y='7' width='109' height='128' rx='10' fill='%230a2889' opacity='.36'/%3E %3Crect width='108' y='130' rx='9' fill='%23112f85'/%3E %3Crect x='3' y='2' width='104' height='124' rx='7' fill='%239bbffc'/%3E %3Crect x='4' y='1' width='102' height='122' rx='7' fill='%23d5e6ff'/%3E %3Crect x='4' width='101' height='120' rx='7' fill='%23fff'/%3E %3Cpath d='M23 0v120' stroke='%23ffb9aa'/%3E %3Cpath d='M31 19h45' stroke='%231f52c4' stroke-width='5' stroke-linecap='round'/%3E %3Cpath d='M31 33h60m-60 11h52m-52 11h59m-59 11h53m-53 11h47m-47 11h44' fill='none' stroke='%23bed4fa' stroke-width='3' stroke-linecap='round'/%3E %3Cpath d='M30 106q10-19 12-11t8 4q4-4 4 1t15 1' fill='none' stroke='%232452d6' stroke-width='2.3' stroke-linecap='round'/%3E %3Cpath d='M-4 14h15M-4 29h15M-4 44h15M-4 59h15M-4 74h15M-4 89h15M-4 104h15' stroke='%23173c9d' stroke-width='5.5' stroke-linecap='round'/%3E %3Cpath d='M-4 13h14M-4 28h14M-4 43h14M-4 58h14M-4 73h14M-4 88h14M-4 103h14' stroke='%23a4cafd' stroke-width='2.8' stroke-linecap='round'/%3E %3C/g%3E %3Cg transform='translate(251 8) rotate(34)'%3E %3Cpath d='M5 8h21v107l-10 23-11-23z' fill='%230c2e94' opacity='.22'/%3E %3Crect x='0' width='22' height='28' rx='6' fill='%23ff8776'/%3E %3Cpath d='M0 12h22v9H0z' fill='%23e6efff'/%3E%3Cpath d='M15 12h7v9h-7z' fill='%239abcfb'/%3E %3Cpath d='M0 21h22v89l-11 22-11-22z' fill='%23ffe5bd'/%3E %3Cpath d='M0 21h22v88l-5 4-6-4-5 4-6-4z' fill='%23ffbd32'/%3E %3Cpath d='M0 21h6v92l-6-4z' fill='%23ffe187'/%3E%3Cpath d='M16 21h6v88l-6 4z' fill='%23f18b20'/%3E %3Cpath d='M6 122h10l-5 10z' fill='%23193768'/%3E %3C/g%3E %3Cpath d='M81 17q1 12 12 13-11 1-12 13-1-12-13-13 12-1 13-13M280 68q1 14 14 15-13 1-14 15-1-14-15-15 14-1 15-15' fill='%23ffe491'/%3E %3Cpath d='M51 59v13m-6-6h12m237-43v12m-6-6h12' stroke='white' stroke-width='3' stroke-linecap='round'/%3E %3Ccircle cx='261' cy='131' r='4' fill='%23adefff'/%3E%3Ccircle cx='78' cy='132' r='3' fill='%23fff'/%3E %3C/svg%3E");
   --perfil: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='%23204dc6' stroke-width='1.9' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4.5 21a7.5 6.5 0 0 1 15 0'/%3E%3C/svg%3E");
